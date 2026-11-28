@@ -51,12 +51,11 @@
 
 1. 請求書のリンクを読み取り
 2. 金額・明細を確認して、「支払う」を押す。
-3. 支払金額をウォレットで確認し
+3. 支払金額をウォレット画面で確認し、承認する。
    <img src="https://raw.githubusercontent.com/ChocoTanaka/Metamask_EIP-681_Pay_Web/subpay-v2/assets/images/screenshot_read2.png" alt="支払画面" title="支払画面">
-4. 時間が経ったら承認画面が出るので承認する。
-
-
-詳細な説明・スクリーンショットは[SubPayment解説2.pdf](https://github.com/ChocoTanaka/Metamask_EIP-681_Pay_Web/blob/subpay-v2/SubPaymentv2%E8%A7%A3%E8%AA%AC.pdf)を参照してください。
+4. 時間が経ったら支払い実行画面が出るので承認する。
+（関数がpayInvoiceであることを確認してください）
+   <img src="https://raw.githubusercontent.com/ChocoTanaka/Metamask_EIP-681_Pay_Web/subpay-v2/assets/images/screenshot_pay.png" alt="支払画面" title="支払画面">
 
 ## 索引
 
