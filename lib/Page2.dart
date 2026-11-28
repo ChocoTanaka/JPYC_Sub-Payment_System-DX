@@ -179,7 +179,10 @@ class _MPSsState_Write extends State<Page2> {
                   onPressed:() async{
                     print("これから実験する");
                     await CreateInvoice(tag16: (tag1_s+tag2_s+tag3_s+tag4_s), amountWei: SetWei(amount), DeadlineUnix: SetDeadline(deadline));
-                  },
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text("トランザクションを実行しました。")),
+                    );
+                    },
                   child: Text(
                     '請求書トランザクションを発行する',
                     style: const TextStyle(fontSize: 28),
