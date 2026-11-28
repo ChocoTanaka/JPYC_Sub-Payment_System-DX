@@ -1,8 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
-import 'package:web3dart/crypto.dart';
-
 import "dart:js_interop";
+import 'package:web3dart/web3dart.dart';
 
 @JS('writeContractJS')
 external JSPromise<JSString> _writeContractJS(JSString contractAddress,JSString abiJson,JSString functionName,JSString args);
@@ -130,6 +129,21 @@ final String abiJson_read = jsonEncode([
   }
 ]);
 
+final String abiJson_Status = jsonEncode([
+      {
+        "type": "function",
+        "name": "getInvoiceStatus",
+        "stateMutability": "view",
+        "inputs": [
+          {"name": "payee", "type": "address"},
+          {"name": "tag16", "type": "uint256"}
+        ],
+        "outputs": [
+          {"name": "InvoiceStatus", "type": "uint8", "internalType": "enum InvoiceTx.InvoiceStatus"}
+        ]
+      }
+    ]);
+
 //インボイスの作成
 Future<void>CreateInvoice({
   required String tag16,
@@ -221,7 +235,7 @@ class Invoice {
   final String tokenAddress;
   final BigInt amount;
   final BigInt deadline;
-  final int status; // 0: Unpaid, 1: Paid, 2: Expired, 3: Undefined など
+  late final int status; // 0: Unpaid, 1: Paid, 2: Expired, 3: Undefined など
 
   Invoice({
     required this.tag16,
@@ -229,7 +243,6 @@ class Invoice {
     required this.tokenAddress,
     required this.amount,
     required this.deadline,
-    required this.status,
   });
 
   factory Invoice.fromContractResult(dynamic raw) {
@@ -241,7 +254,6 @@ class Invoice {
         tokenAddress: raw['tokenAddress'].toString(),
         amount: BigInt.parse(raw['amount'].toString()),
         deadline: BigInt.parse(raw['deadline'].toString()),
-        status: int.parse(raw['status'].toString()),
       );
     } else if (raw is List) {
       return Invoice(
@@ -250,7 +262,6 @@ class Invoice {
         tokenAddress: raw[2].toString(),
         amount: BigInt.parse(raw[3].toString()),
         deadline: BigInt.parse(raw[4].toString()),
-        status: int.parse(raw[5].toString()),
       );
     }
     throw FormatException('Unexpected invoice format: $raw');
@@ -277,9 +288,10 @@ class InvoiceLookup {
 }
 
 Future<Invoice?> fetchInvoiceByKey({
-  required String keyHex, // 0x... の bytes32
+  required String Addr,required BigInt tag16 // 0x... の bytes32
 }) async {
-  final argsJson = jsonEncode([keyHex]);
+  String keyhex = buildInvoiceKeyHex(Addr, tag16);
+  final argsJson = jsonEncode([keyhex]);
 
   final jsResult = await _readContractJS(
     contract.toJS,
@@ -301,6 +313,37 @@ Future<Invoice?> fetchInvoiceByKey({
   if (invoice.payee == '0x0000000000000000000000000000000000000000') {
     return null;
   }
+
+  final argsJson2 = jsonEncode([
+    "0x${Addr}",
+    tag16.toString(),
+  ]);
+
+  final jsResult2 = await _readContractJS(
+    contract.toJS,
+    abiJson_Status.toJS,
+    'getInvoiceStatus'.toJS,
+    argsJson2.toJS,
+  ).toDart;
+
+  final rawStr2 = jsResult2?.toDart;
+
+  print(rawStr2);
+  if (rawStr2 == null || rawStr2.isEmpty) {
+    throw Exception('Empty response from getInvoiceStatus');
+  }
+  if (rawStr2.startsWith('__ERROR__:')) {
+    throw Exception(rawStr2);
+  }
+
+  final decoded2 = jsonDecode(rawStr2);
+  final statusIndex = int.parse(decoded2.toString());
+
+  if (statusIndex < 0 || statusIndex >= InvoiceStatus.values.length) {
+    throw FormatException('Unknown InvoiceStatus index: $statusIndex');
+  }
+  invoice.status = statusIndex;
+
   return invoice;
 }
 

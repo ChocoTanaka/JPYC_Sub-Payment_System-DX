@@ -91,7 +91,7 @@ class MPSs_Home extends State<MPSs_Stateful>{
       BigInt tag = BigInt.from(num.tryParse(id)!);
       final cleanAddr = address.trim().toLowerCase().replaceFirst('0x', '');
       print(cleanAddr);
-      Invoice? inv = await fetchInvoiceByKey(keyHex: buildInvoiceKeyHex(cleanAddr, tag));
+      Invoice? inv = await fetchInvoiceByKey(Addr: cleanAddr , tag16: tag);
       if(inv !=null){
         EIP712Data().inv = inv;
       }

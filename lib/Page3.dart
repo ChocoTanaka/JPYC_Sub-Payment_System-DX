@@ -141,7 +141,7 @@ class _MPSsState_Check extends State<Page3> {
               if(Appkit().userAddress !="" && (tag1_s + tag2_s + tag3_s + tag4_s).length == 16){
                 BigInt tag = BigInt.from(num.tryParse(tag1_s + tag2_s + tag3_s + tag4_s)!);
                 final cleanAddr = Appkit().userAddress.trim().toLowerCase().replaceFirst('0x', '');
-                Invoice? inv = await fetchInvoiceByKey(keyHex: buildInvoiceKeyHex(cleanAddr, tag));
+                Invoice? inv = await fetchInvoiceByKey(Addr: cleanAddr, tag16:tag);
                 if(inv != null){
                   invoiceList[tag] = inv;
                 }else{
