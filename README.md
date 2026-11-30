@@ -36,7 +36,7 @@
 
 <img src="https://raw.githubusercontent.com/ChocoTanaka/Metamask_EIP-681_Pay_Web/subpay-v2/assets/images/screenshot_intro3_beforeconfirm.png" alt="作成後" title="作成後">
 
-<img src="https://raw.githubusercontent.com/ChocoTanaka/Metamask_EIP-681_Pay_Web/subpay-v2/assets/images/screenshot_read3.png" alt="確認画面" title="確認画面">
+<img src="https://raw.githubusercontent.com/ChocoTanaka/Metamask_EIP-681_Pay_Web/subpay-v2/assets/images/screenshot_write3.png" alt="確認画面" title="確認画面">
 
 2. 　確認後、「PDFを発行する」を押す。
 
