@@ -24,6 +24,20 @@ class _MPSsState_Read extends State<Page1> {
     return "${readtag[0]}　-　${readtag[1]}　-　${readtag[2]}　-　${readtag[3]}";
   }
 
+  String Text_Status(int? sta){
+    switch (sta){
+      case 0 :
+        return "支払う";
+      case 1 :
+        return "支払済み";
+      case 2 :
+        return "期限切れ";
+      default :
+        return "未登録";
+    }
+
+  }
+
 
   @override
   void initState(){
@@ -134,7 +148,7 @@ class _MPSsState_Read extends State<Page1> {
                     }
                   },
                   child: Text(
-                    '支払う',
+                    Text_Status(EIP712Data().inv?.status),
                     style: TextStyle(
                         fontSize: 32,
                         color: Colors.black

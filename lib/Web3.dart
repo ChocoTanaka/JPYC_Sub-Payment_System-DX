@@ -35,7 +35,7 @@ class EIP712Data{
   late Invoice? inv = null;
 
   bool GotStatus(){
-    if(this.wei_read !="" && this.tag_read !="" && this.Address_read !=""){
+    if(this.inv?.amount != null && this.inv?.tag16 != null && this.inv?.payee != null && this.inv?.status == 0){
       return true;
     }
     return false;

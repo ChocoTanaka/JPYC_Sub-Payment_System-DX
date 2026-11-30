@@ -261,7 +261,7 @@ class _MPSsState_Write extends State<Page2> {
               )
             ],
           ),
-          const SizedBox(height: 50),
+          const SizedBox(height: 30),
           Row(
             children: [
               Flexible(
