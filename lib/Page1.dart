@@ -43,82 +43,102 @@ class _MPSsState_Read extends State<Page1> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             Text(
-                "JPYC Sub-Payment System v2 Payment",
+                "JPYC Sub-Payment System DX v2 Payment",
                 style: const TextStyle(fontSize: 36),
             ),
             SizedBox(height: 60),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                Text(
-                    "管理番号：",
-                  style: const TextStyle(fontSize: 28),
+            FittedBox(
+                child : Container(
+                  padding: EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: Colors.grey.shade50,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: Colors.black26, width: 1),
+                  ),
+                    child: Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            Text(
+                              "管理番号：",
+                              style: const TextStyle(fontSize: 28),
+                            ),
+                            Text(
+                              EIP712Data().inv !=null ? tag16toreadtag(EIP712Data().inv!.tag16.toString()) : "NO DATA",
+                              style: const TextStyle(fontSize: 28),
+                            ),
+                          ],
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            Text(
+                              "支払先：",
+                              style: const TextStyle(fontSize: 28),
+                            ),
+                            Text(
+                              EIP712Data().inv !=null ? EIP712Data().inv!.payee : "NO DATA",
+                              style: const TextStyle(fontSize: 28),
+                            ),
+                          ],
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            Text(
+                              "金額：",
+                              style: const TextStyle(fontSize: 28),
+                            ),
+                            Text(
+                              EIP712Data().inv !=null ? "${GetAmount(EIP712Data().inv!.amount)}　JPYC" : "NO DATA",
+                              style: const TextStyle(fontSize: 28),
+                            ),
+                          ],
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            Text(
+                              "状態：",
+                              style: const TextStyle(fontSize: 28),
+                            ),
+                            Text(
+                              EIP712Data().inv !=null ? InvoiceStatus.fromCode(EIP712Data().inv!.status).state : "NO DATA",
+                              style: const TextStyle(fontSize: 28),
+                            ),
+                          ],
+                        ),
+                      ],
+                    )
                 ),
-                Text(
-                  EIP712Data().inv !=null ? tag16toreadtag(EIP712Data().inv!.tag16.toString()) : "NO DATA",
-                  style: const TextStyle(fontSize: 28),
-                ),
-            ],
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                Text(
-                  "支払先：",
-                  style: const TextStyle(fontSize: 28),
-                ),
-                Text(
-                  EIP712Data().inv !=null ? EIP712Data().inv!.payee : "NO DATA",
-                  style: const TextStyle(fontSize: 28),
-                ),
-              ],
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                Text(
-                  "金額：",
-                  style: const TextStyle(fontSize: 28),
-                ),
-                Text(
-                  EIP712Data().inv !=null ? "${GetAmount(EIP712Data().inv!.amount)}　JPYC" : "NO DATA",
-                  style: const TextStyle(fontSize: 28),
-                ),
-              ],
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                Text(
-                  "状態：",
-                  style: const TextStyle(fontSize: 28),
-                ),
-                Text(
-                  EIP712Data().inv !=null ? InvoiceStatus.fromCode(EIP712Data().inv!.status).state : "NO DATA",
-                  style: const TextStyle(fontSize: 28),
-                ),
-              ],
             ),
             SizedBox(height: 100),
             Container(
               width: 200,
-              height: 50,
               child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
+                    padding: EdgeInsets.all(20),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(0),
+                      borderRadius: BorderRadius.circular(6),
                     ),
-                    backgroundColor: (Appkit().userAddress !="" && EIP712Data().GotStatus()) ? Colors.blue[200] : Colors.grey,
+                    backgroundColor: (Appkit().userAddress !="" && EIP712Data().GotStatus()) ? Colors.blueAccent[200] : Colors.grey,
                   ),
                   onPressed: () async{
                     if(Appkit().userAddress !="" && EIP712Data().GotStatus()){
                       print("こっから実験する");
                       await Pay(Address: EIP712Data().Address_read, tag16: EIP712Data().tag_read, amountWei: SetWei(int.tryParse(EIP712Data().wei_read)!));
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text("トランザクションを実行しました。")),
+                      );
                     }
                   },
                   child: Text(
                     '支払う',
-                    style: const TextStyle(fontSize: 28),
+                    style: TextStyle(
+                        fontSize: 32,
+                        color: Colors.black
+                    ),
                   )
               ),
             )

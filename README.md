@@ -22,11 +22,11 @@
 1. Web版を開く
 2. コネクトボタンを押す
 
-<img src="https://raw.githubusercontent.com/ChocoTanaka/Metamask_EIP-681_Pay_Web/subpay-v2/assets/images/screenshot_intro2.png" alt="〇を押してね" title="〇を押してね">
+<img src="https://raw.githubusercontent.com/ChocoTanaka/Metamask_EIP-681_Pay_Web/subpay-v2/assets/images/screenshot_intro3.png" alt="〇を押してね" title="〇を押してね">
 
 3. 所定のウォレットを選択する（スマホなら所定のアプリに移動します）
 
-<img src="https://raw.githubusercontent.com/ChocoTanaka/Metamask_EIP-681_Pay_Web/subpay-v2/assets/images/screenshot_connect2.png" alt="自由選択" title="自由選択">
+<img src="https://raw.githubusercontent.com/ChocoTanaka/Metamask_EIP-681_Pay_Web/subpay-v2/assets/images/screenshot_connect3.png" alt="自由選択" title="自由選択">
 
 4. ボタンが青くなったら完了。青くなってないなら、もう一回押して接続を確認しよう。
 
@@ -34,16 +34,19 @@
 
 1. 確認用に16桁のタグ、宛名、金額、締め切り、　振込先の名前（つまり自分の名前）を書き、SETを押す。
 
-<img src="https://raw.githubusercontent.com/ChocoTanaka/Metamask_EIP-681_Pay_Web/subpay-v2/assets/images/screenshot_write.png" alt="作成後" title="作成後">
+<img src="https://raw.githubusercontent.com/ChocoTanaka/Metamask_EIP-681_Pay_Web/subpay-v2/assets/images/screenshot_intro3_beforeconfirm.png" alt="作成後" title="作成後">
+
+<img src="https://raw.githubusercontent.com/ChocoTanaka/Metamask_EIP-681_Pay_Web/subpay-v2/assets/images/screenshot_read3.png" alt="確認画面" title="確認画面">
 
 2. 　確認後、「PDFを発行する」を押す。
-
 
 <img src="https://raw.githubusercontent.com/ChocoTanaka/Metamask_EIP-681_Pay_Web/subpay-v2/assets/images/testpdf5.jpg" alt="支払用紙" title="支払用紙">
 
 3. このPDFを保存する。
 
 4. 　「請求書トランザクションを発行する」を押す。
+
+<img src="https://raw.githubusercontent.com/ChocoTanaka/Metamask_EIP-681_Pay_Web/subpay-v2/assets/images/screenshot_read3.png" alt="確認画面" title="確認画面">
 
 5.　トランザクションを実行する。
 
@@ -52,7 +55,7 @@
 1. 請求書のリンクを読み取り
 2. 金額・明細を確認して、「支払う」を押す。
 3. 支払金額をウォレット画面で確認し、承認する。
-   <img src="https://raw.githubusercontent.com/ChocoTanaka/Metamask_EIP-681_Pay_Web/subpay-v2/assets/images/screenshot_read2.png" alt="支払画面" title="支払画面">
+   <img src="https://raw.githubusercontent.com/ChocoTanaka/Metamask_EIP-681_Pay_Web/subpay-v2/assets/images/screenshot_read3.png" alt="支払画面" title="支払画面">
 4. 時間が経ったら支払い実行画面が出るので承認する。
 （関数がpayInvoiceであることを確認してください）
    <img src="https://raw.githubusercontent.com/ChocoTanaka/Metamask_EIP-681_Pay_Web/subpay-v2/assets/images/screenshot_pay.png" alt="支払画面" title="支払画面">

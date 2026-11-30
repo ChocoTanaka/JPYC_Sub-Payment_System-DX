@@ -145,7 +145,7 @@ final String abiJson_Status = jsonEncode([
     ]);
 
 //インボイスの作成
-Future<void>CreateInvoice({
+Future<String>CreateInvoice({
   required String tag16,
   required BigInt amountWei,
   required BigInt DeadlineUnix
@@ -163,7 +163,7 @@ Future<void>CreateInvoice({
       "registerInvoice".toJS,
       argsJson.toJS
   ).toDart;
-  print(txHash);
+  return txHash.toDart;
 }
 
 //支払

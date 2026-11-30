@@ -70,6 +70,8 @@ class MPSs_Home extends State<MPSs_Stateful>{
 
     await Appkit().waitForJsAndInit();
 
+    await Appkit().logoutWallet();
+
     final uri = Uri.base;
 
     // ?id=123&address=0xABC... から値を取り出す
@@ -205,15 +207,17 @@ class MPSs_Home extends State<MPSs_Stateful>{
         floatingActionButton: ValueListenableBuilder(
             valueListenable: Appkit().addressNotifier,
             builder: (context, address, _){
-              return FloatingActionButton(
+              return FloatingActionButton.extended(
                 isExtended: true,
                 onPressed: () async{
-                  if(Appkit().userAddress.isEmpty){
-                    await Appkit().onConnectPressed(); // これだけで MetaMask が起動し、userAddress に値が入る
-                    setState((){ });
-                  }
+                  await Appkit().onConnectPressed(); // これだけで MetaMask が起動し、userAddress に値が入る
+                  setState((){ });
                 },
-                child: const Icon(Icons.cable,size: 36),
+                icon: const Icon(Icons.cable,size: 36),
+                label: Text(
+                    Appkit().userAddress.isNotEmpty ? "接続済み" : "接続",
+                  style: const TextStyle(fontSize: 18),
+                ),
                 backgroundColor: Appkit().userAddress.isNotEmpty ? Colors.blue : Colors.grey[200],
               );
             }
